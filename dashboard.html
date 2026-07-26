@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Delux Backup</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-screen">
+        <div class="header">
+            <div>
+                <h2 id="welcome-msg">Admin Dashboard</h2>
+                <p id="last-update" style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">Syncing data...</p>
+            </div>
+            <button onclick="handleLogout()" style="background: #333; padding: 10px 20px;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon bg-users"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                    <h4>Total Users</h4>
+                    <h2 id="stat-total-users">0</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-balance"><i class="fas fa-wallet"></i></div>
+                <div class="stat-info">
+                    <h4>Total Balance</h4>
+                    <h2 id="stat-total-balance">৳ 0</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-pending"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                    <h4>Pending</h4>
+                    <h2 id="stat-pending">0</h2>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon bg-success"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h4>Confirmed</h4>
+                    <h2 id="stat-success">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <div class="card">
+            <h3><i class="fas fa-search"></i> User Intelligence</h3>
+            <div class="search-box">
+                <input type="text" id="search-query" placeholder="Enter Phone Number...">
+                <button onclick="searchUser()">Inspect User</button>
+            </div>
+        </div>
+
+        <div id="results-area">
+             <div class="card" id="user-detail-card" style="display: none;">
+                <h3><i class="fas fa-user-shield"></i> Profile & Wallet</h3>
+                <div id="profile-content"></div>
+             </div>
+
+             <div class="card" id="history-card" style="display: none;">
+                <h3><i class="fas fa-list-ul"></i> Transaction History (Latest 50)</h3>
+                <div class="table-responsive">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Details</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body"></tbody>
+                    </table>
+                </div>
+             </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
